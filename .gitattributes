@@ -1,0 +1,2 @@
+# Keep the language bar empty so the repo page does not give away the stack
+* linguist-detectable=false

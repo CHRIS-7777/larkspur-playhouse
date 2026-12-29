@@ -1,0 +1,40 @@
+name: larkspur-playhouse
+
+services:
+  web:
+    build: .
+    image: larkspur-playhouse:3.1
+    container_name: larkspur-web
+    hostname: larkspur
+    restart: unless-stopped
+    init: true
+    environment:
+      TZ: Europe/London
+      PLAYHOUSE_DB: /srv/data/playhouse.db
+      CARD_DESK_SECRET: cds_6hW2nVq0LtYb83ZkRf5J
+      TILL_BRIDGE_URL: http://127.0.0.1:7070
+      TILL_BRIDGE_TOKEN: tb_live_Xc81Pq4Mz7Ds
+      MAILROOM_PASSWORD: Pigeonhole-Stamp-44
+      BACKUP_PASSPHRASE: the-iron-comes-down-at-ten
+    ports:
+      - "${APP_PORT:-8120}:8080"
+    volumes:
+      - larkspur-data:/srv/data
+    networks: [larkspur-net]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    pids_limit: 200
+    healthcheck:
+      test: ["CMD", "perl", "-MIO::Socket::INET", "-e", "exit !IO::Socket::INET->new('127.0.0.1:8080')"]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+
+volumes:
+  larkspur-data:
+    name: larkspur-data
+
+networks:
+  larkspur-net:
+    name: larkspur-net

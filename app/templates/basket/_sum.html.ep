@@ -1,0 +1,5 @@
+<table class="sum"><tr><td>Seats</td><td class="num"><%= money $sum->{full} %></td></tr>
+% for my $l (@{$sum->{labels}}) {
+<tr><td><%= $l->[0] %></td><td class="num"><% if ($l->[1]) { %>-<%= money $l->[1] %><% } %></td></tr>
+% }
+<tr><td>Total</td><td class="num"><%= money $sum->{total} %></td></tr></table>

@@ -1,0 +1,12 @@
+% layout 'site', skin => {ink => $p->{ink}, tint => $p->{tint}};
+<section class="showhead"><div class="wrap" style="grid-template-columns:1fr"><div><h1><%= $p->{title} %></h1><p><%= date_of $p->{starts} %>, <%= $p->{space} %><% if ($p->{access}) { %> (<%= $p->{access} %>)<% } %></p></div></div></section>
+<section class="body"><div class="wrap">
+%= include '_notice'
+<div class="cols wide" style="margin-top:1.2rem">
+<div>
+<div class="plan" id="plan" data-performance="<%= $p->{id} %>"><div class="stage">Stage</div><p class="loading" style="text-align:center;margin:auto">Setting out the chairs…</p></div>
+<div class="key"><span id="key-sold" style="--k:#38355f">Sold</span><span style="--k:#ffc93c">Your choice</span><% if ($p->{space} eq 'Main House') { %><span class="quiet" style="--k:linear-gradient(#c0b9ff 65%,#ffc93c 65%)">Named seat</span><% } %></div>
+<noscript><p>The seat plan needs JavaScript. You can also book on 01632 960 100.</p></noscript>
+</div>
+<form class="panel chosen" method="post" action="/basket/add"><h2>Your seats</h2><ul id="picked"></ul><p class="split"><b>Total</b><b id="sum">£0</b></p><input type="hidden" name="performance" value="<%= $p->{id} %>"><input type="hidden" name="seats" id="seats"><button class="btn" id="book" style="width:100%" disabled>Add to basket</button><p class="quiet small" style="margin:1rem 0 0">Up to 8 seats. <a href="/media/house/house-plan.svg">House plan with doors and steps</a></p></form>
+</div></div></section>

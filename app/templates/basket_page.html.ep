@@ -1,0 +1,17 @@
+% layout 'site';
+<section class="head"><div class="wrap"><h1>Your basket</h1></div></section>
+<section class="body"><div class="wrap">
+%= include '_notice'
+% if (!@{$sum->{lines}}) {
+<div class="empty"><h2>No seats yet</h2><p style="margin-top:1rem">Find a show, pick a date and choose your seats.</p><a class="btn" href="/whats-on">See what's on</a></div>
+% } else {
+<div class="cols" style="margin-top:1.2rem"><div class="panel scroll"><table><tr><th>Show</th><th>Seat</th><th class="num">Price</th><th></th></tr>
+% for my $l (@{$sum->{lines}}) {
+<tr><td><b><%= $l->{p}{title} %></b><br><span class="quiet small"><%= date_of $l->{p}{starts} %>, <%= $l->{p}{space} %></span></td><td><%= $l->{seat} %></td><td class="num"><%= money $l->{price} %></td><td class="num"><form method="post" action="/basket/remove"><input type="hidden" name="performance" value="<%= $l->{p}{id} %>"><input type="hidden" name="seat" value="<%= $l->{seat} %>"><button class="link">Remove</button></form></td></tr>
+% }
+</table><p style="margin:1.2rem 0 0"><a href="/whats-on">Add another show</a></p></div>
+<div class="panel"><h2>To pay</h2><%= include 'basket/_sum' %><p style="margin:1.2rem 0 1.6rem"><a class="btn" style="width:100%" href="/checkout">Go to checkout</a></p>
+<form method="post" action="/basket/friend-card" class="field"><label for="card">Friend card</label><div class="inline"><div class="grow"><input id="card" name="card" placeholder="LF-000000" maxlength="9" autocomplete="off"></div><button class="btn slim line">Add</button></div></form>
+<form method="post" action="/basket/code"><label for="code">Offer code</label><div class="inline"><div class="grow"><input id="code" name="code" autocomplete="off"></div><button class="btn slim line">Add</button></div><p class="quiet small" style="margin:.5rem 0 0">Use MATINEE10 for 10% off this season.</p></form></div></div>
+% }
+</div></section>

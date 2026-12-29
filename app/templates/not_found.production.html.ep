@@ -1,0 +1,2 @@
+% layout 'site', title => 'Page not found';
+<section class="body"><div class="wrap empty"><h1>This page has left the stage</h1><p style="margin-top:1.2rem">The link may be old, or the address may have a typing mistake.</p><p><a class="btn" href="/">Back to the front of house</a></p></div></section>

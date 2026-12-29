@@ -1,0 +1,23 @@
+% layout 'site';
+<section class="head"><div class="wrap"><h1>Your calendar</h1><p>Paste the link to your online calendar and we will check it against your tickets.</p></div></section>
+<section class="body"><div class="wrap side"><%= include 'account/_side' %><div class="stack">
+<form class="panel" method="post" action="/account/calendar">
+%= include '_problem'
+<label for="address">Calendar link</label><div class="inline"><div class="grow"><input id="address" name="address" value="<%= $address %>" placeholder="https://calendar.example/you.ics" required></div><button class="btn">Check for clashes</button></div><p class="quiet small" style="margin:.6rem 0 0">Works with any iCalendar (.ics) link. We read it once and do not keep it.</p></form>
+% if (defined $reply) {
+<pre><%= $reply %></pre>
+% }
+% if ($events) {
+<div class="panel scroll"><h2>What we found</h2>
+% if (@$events) {
+<table style="margin-top:1rem"><tr><th>When</th><th>Your calendar</th><th>Your tickets</th></tr>
+% for my $e (@$events) {
+<tr><td class="nowrap"><%= date_of $e->{starts} %></td><td><%= $e->{title} %></td><td><% if ($e->{clash}) { %><span class="tag bad">Clash</span> <%= join ', ', map { $_->{title} } @{$e->{clash}} %><% } else { %><span class="tag good">Free</span><% } %></td></tr>
+% }
+</table>
+% } else {
+<p style="margin-top:1rem">Your calendar is empty, so nothing clashes.</p>
+% }
+</div>
+% }
+</div></div></section>

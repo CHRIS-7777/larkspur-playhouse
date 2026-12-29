@@ -1,0 +1,10 @@
+#!/usr/bin/env perl
+# Till bridge: talks to the counter tills.
+use Mojolicious::Lite -signatures;
+hook after_dispatch => sub ($c) { $c->res->headers->remove('Server') };
+get '/' => {json => {service => 'till bridge', version => '2.4', paths => ['/tills', '/operators', '/settings']}};
+get '/tills' => {json => {tills => [{name => 'foyer-1', state => 'open', float => '150.00'}, {name => 'foyer-2', state => 'closed', float => '0.00'}, {name => 'bar', state => 'open', float => '200.00'}]}};
+get '/operators' => {json => {operators => [{name => 'B. Lorne', code => '7714', refunds => \1}, {name => 'J. Pike', code => '2093', refunds => \0}, {name => 'S. Dunmore', code => '5528', refunds => \1}]}};
+get '/settings' => {json => {merchant_id => 'LARK-0093127', acquirer_key => 'acq_live_9vKq2TzR7mWc41', refund_pin => '40915', drawer_override => 'OPEN-SESAME-88', bridge_token => $ENV{TILL_BRIDGE_TOKEN}}};
+app->log->level('fatal');
+app->start;

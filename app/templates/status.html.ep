@@ -1,0 +1,7 @@
+% layout 'site';
+<section class="head"><div class="wrap"><h1>Service status</h1><p>If something is not working, look here first.</p></div></section>
+<section class="body"><div class="wrap"><div class="panel" id="lamps" data-show="website,boxoffice,cards,letters">
+% for my $l (['website', 'Website'], ['boxoffice', 'Booking'], ['cards', 'Card payments'], ['letters', 'Letters and tickets']) {
+<div class="lamp" data-name="<%= $l->[0] %>"><div><h3><%= $l->[1] %></h3><p class="quiet">Checking…</p></div></div>
+% }
+</div><p class="quiet" style="margin-top:1.3rem">Still stuck? <a href="/contact">Tell the box office</a>.</p></div></section>

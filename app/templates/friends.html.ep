@@ -1,0 +1,11 @@
+% layout 'site';
+<section class="head"><div class="wrap"><h1>Friends of the Playhouse</h1><p>Join 640 people who keep the lights on, and pay less for your seats.</p></div></section>
+<section class="body"><div class="wrap">
+<div class="facts">
+<div class="panel"><h3>Friend</h3><p>£35 a year. 25% off every ticket and a week's early booking.</p></div>
+<div class="panel"><h3>Supporter</h3><p>£90 a year. All of that, a backstage tour and your name in the programme.</p></div>
+<div class="panel"><h3>Benefactor</h3><p>£300 a year. All of that, press night invitations and supper with the company.</p></div>
+</div>
+<div class="cols" style="margin-top:2.5rem"><div><h2>How it works</h2><p style="margin-top:1rem">Join at the box office or by phone on 01632 960 100. Your card arrives by post. Type its number in your basket and the Friends price is applied to every seat.</p><p>Lost your card? The box office can look up your number.</p></div>
+<div class="panel"><h3>Already a Friend?</h3><p>Choose your seats, then add your card in the basket.</p><a class="btn" href="/whats-on">Choose a show</a></div></div>
+</div></section>

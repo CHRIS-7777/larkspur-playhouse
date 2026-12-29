@@ -1,0 +1,21 @@
+% layout 'site';
+<section class="head"><div class="wrap"><h1>Order <%= $o->{ref} %></h1><p>Placed on <%= date_of $o->{placed}, 'date' %></p></div></section>
+<section class="body"><div class="wrap side"><%= include 'account/_side' %><div>
+%= include '_notice'
+<div class="panel" style="margin-top:1.2rem">
+% if ($o->{status} eq 'waiting') {
+<h2>Not paid yet</h2><p style="margin-top:1rem">Your seats are only yours once payment goes through.</p><a class="btn" href="/card-desk/<%= $o->{ref} %>">Pay <%= money $o->{total} %></a>
+% } elsif ($o->{status} eq 'refunded') {
+<h2>Refunded</h2><p style="margin-top:1rem">The seats were sold before payment finished. Nothing has been taken.</p>
+% } else {
+<h2>Paid, <%= money $o->{total} %></h2>
+% if ($o->{discount}) {
+<p class="quiet" style="margin-top:.6rem"><%= $o->{discount} %></p>
+% }
+<div class="scroll"><table style="margin-top:1rem"><tr><th>Ticket</th><th>Show</th><th>Seat</th><th>Holder</th></tr>
+% for my $t (@$list) {
+<tr><td><%= $t->{id} %></td><td><%= $t->{title} %><br><span class="quiet small"><%= date_of $t->{starts} %></span></td><td><%= $t->{seat} %></td><td><%= $t->{holder} %></td></tr>
+% }
+</table></div>
+% }
+</div></div></div></section>

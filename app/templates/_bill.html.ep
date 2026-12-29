@@ -1,0 +1,3 @@
+% for my $p (@$list) {
+<a href="/performances/<%= $p->{id} %>" style="--show:<%= $p->{ink} %>;--tint:<%= $p->{tint} %>"><span class="date"><span><%= date_of $p->{starts}, 'dow' %></span><b><%= date_of $p->{starts}, 'day' %></b><span><%= date_of $p->{starts}, 'mon' %></span></span><span><h3><%= $p->{title} %></h3><span class="meta"><%= date_of $p->{starts}, 'clock' %>, <%= $p->{space} %><% if ($p->{access}) { %> <span class="tag"><%= $p->{access} %></span><% } %></span></span><span class="left">from <%= money $p->{price_from} %><% if (defined $p->{left}) { %><small><%= $p->{left} %> seats left</small><% } %></span><span class="go">Choose seats</span></a>
+% }

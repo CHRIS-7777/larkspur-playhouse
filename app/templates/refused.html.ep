@@ -1,0 +1,2 @@
+% layout 'site', title => 'Form refused';
+<section class="body"><div class="wrap empty"><h1>That form came from another website</h1><p style="margin-top:1.2rem">For your safety we only accept forms sent from our own pages.</p><p><a class="btn" href="/">Back to the front of house</a></p></div></section>

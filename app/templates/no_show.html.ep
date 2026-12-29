@@ -1,0 +1,2 @@
+% layout 'site';
+<section class="body"><div class="wrap empty"><h1>We can't find that show</h1><p style="margin-top:1.2rem">There is nothing called “<%== $wanted %>” in this season. It may have finished its run.</p><p><a class="btn" href="/whats-on">See what's on</a></p></div></section>

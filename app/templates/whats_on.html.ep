@@ -1,0 +1,39 @@
+% layout 'site';
+% content_for head => begin
+<style>
+% for my $x (@$inks) {
+.g-<%= $x->{slug} %>{--show:<%= $x->{ink} %>;--tint:<%= $x->{tint} %>}
+% }
+</style>
+% end
+<section class="head"><div class="wrap"><h1>What's on</h1><p>Two stages, eight shows. Pick a date and choose your own seats.</p></div></section>
+<section class="body"><div class="wrap">
+%= include '_notice'
+<div class="filters">
+<div class="pills" role="group" aria-label="Kind of show">
+% for my $g (['', 'Everything'], ['drama', 'Drama'], ['comedy', 'Comedy'], ['musical', 'Musicals'], ['family', 'Family'], ['dance', 'Dance'], ['cabaret', 'Cabaret'], ['classic', 'Classics']) {
+<button type="button" data-filter="genre" data-value="<%= $g->[0] %>" aria-pressed="<%= $g->[0] eq '' ? 'true' : 'false' %>"><%= $g->[1] %></button>
+% }
+</div>
+<div class="pills" role="group" aria-label="Stage">
+% for my $g (['', 'Both stages'], ['Main House', 'Main House'], ['Studio', 'Studio']) {
+<button type="button" data-filter="space" data-value="<%= $g->[0] %>" aria-pressed="<%= $g->[0] eq '' ? 'true' : 'false' %>"><%= $g->[1] %></button>
+% }
+</div>
+<form class="search" action="/whats-on" role="search"><input type="search" name="q" value="<%= $q %>" placeholder="Title or writer" aria-label="Search shows"><button class="btn slim">Search</button></form>
+</div>
+<p class="quiet" style="margin:1.4rem 0 0"><span id="count"><%= scalar @$list %> <%= @$list == 1 ? 'performance' : 'performances' %></span><% if (length $q) { %> for “<%= $q %>”. <a href="/whats-on">Clear search</a><% } %></p>
+<div class="bill" id="listing" aria-live="polite">
+% my $month = '';
+% for my $p (@$list) {
+% my $m = date_of $p->{starts}, 'month';
+% if ($m ne $month) { $month = $m;
+<h2 class="month"><%= $m %></h2>
+% }
+%= include '_bill', list => [$p]
+% }
+% if (!@$list) {
+<div class="empty"><h3>We found no shows for that search</h3><p>Check the spelling or <a href="/whats-on" style="display:inline;border:0;padding:0;color:var(--lark);text-decoration:underline">see everything</a>.</p></div>
+% }
+</div>
+</div></section>

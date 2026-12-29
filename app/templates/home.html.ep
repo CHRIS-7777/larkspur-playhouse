@@ -1,0 +1,33 @@
+% layout 'site';
+% my $lead = $shows->[0];
+% if ($lead) {
+<section class="hero" style="--show:<%= $lead->{ink} %>"><div class="wrap">
+<div><h1><%= $lead->{title} %></h1><p class="line"><%= $lead->{tagline} %></p><p class="dates">Until <%= date_of $lead->{last}, 'date' %>, from <%= money $lead->{price} %></p>
+<div class="actions"><a class="btn light" href="/shows/<%= $lead->{slug} %>#dates">Choose a date</a><a class="btn line" href="/shows/<%= $lead->{slug} %>">About the show</a></div></div>
+<img src="/media/posters/<%= $lead->{slug} %>.svg" alt="Poster for <%= $lead->{title} %>" width="600" height="840">
+</div></section>
+% }
+<section class="body"><div class="wrap">
+%= include '_notice'
+<div class="split"><h2>Coming up next</h2><a href="/whats-on">See every date</a></div>
+<div class="bill">
+%= include '_bill', list => $next
+</div>
+</div></section>
+<section class="wrap" style="padding-bottom:clamp(3rem,7vw,5rem)">
+<h2>This season</h2>
+<div class="season">
+% for my $s (@$shows) {
+<a href="/shows/<%= $s->{slug} %>"><img src="/media/posters/<%= $s->{slug} %>.svg" alt="" width="600" height="840"><h3><%= $s->{title} %></h3><span class="quiet"><%= date_of $s->{first}, 'day' %> <%= date_of $s->{first}, 'mon' %> to <%= date_of $s->{last}, 'day' %> <%= date_of $s->{last}, 'mon' %></span></a>
+% }
+</div>
+</section>
+<section class="house"><div class="wrap">
+<img src="/media/house/auditorium.svg" alt="The Main House seen from the back of the stalls" width="1200" height="620">
+<div><h2>178 seats, and yours could have a name on it</h2><p>We opened in 1931 with a borrowed curtain. A brass plaque on a stalls seat pays for new work, and for the curtain.</p><p style="margin-top:1.6rem"><a class="btn light" href="/name-a-seat">Name a seat</a></p></div>
+</div></section>
+<section class="body"><div class="wrap facts">
+<div><h3>Getting here</h3><p>Six minutes on foot from Wexcombe station. The 14 and 22 buses stop outside. <a href="/visit">Plan your visit</a></p></div>
+<div><h3>Friends pay less</h3><p>Friends take 25% off every ticket and hear about shows a week early. <a href="/friends">Become a Friend</a></p></div>
+<div><h3>Bar and kitchen</h3><p>Open from 5pm on show days. Order interval drinks before curtain up and skip the queue.</p></div>
+</div></section>

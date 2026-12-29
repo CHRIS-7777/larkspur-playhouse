@@ -1,0 +1,19 @@
+% layout 'site';
+<section class="head"><div class="wrap"><h1>Hello, <%= (split ' ', me()->{name})[0] %></h1></div></section>
+<section class="body"><div class="wrap side"><%= include 'account/_side' %><div>
+%= include '_notice'
+<h2 style="margin:0 0 1.2rem">Your tickets</h2>
+% for my $t (@$list) {
+<article class="ticket" style="--show:<%= $t->{ink} %>"><div class="stub"><b><%= $t->{seat} %></b><span class="small"><%= $t->{space} %></span></div><div class="mid"><h3><%= $t->{title} %></h3><p><%= date_of $t->{starts} %></p><p class="quiet small">Ticket <%= $t->{id} %>, order <%= $t->{order_ref} %></p></div><details><summary>Send to somebody</summary><form method="post" action="/account/tickets/send" class="inline" style="margin-top:.9rem"><input type="hidden" name="ticket" value="<%= $t->{id} %>"><div class="grow"><label for="to<%= $t->{id} %>">Their account email</label><input id="to<%= $t->{id} %>" name="email" type="email" required></div><button class="btn slim">Send ticket</button></form></details></article>
+% }
+% if (!@$list) {
+<div class="panel empty"><h3>No tickets yet</h3><p>Your bookings will show up here.</p><a class="btn" href="/whats-on">See what's on</a></div>
+% }
+% if (@$orders) {
+<h2 style="margin:2.5rem 0 1rem">Orders</h2><div class="panel scroll"><table><tr><th>Order</th><th>Placed</th><th>State</th><th class="num">Total</th></tr>
+% for my $o (@$orders) {
+<tr><td><a href="/account/orders/<%= $o->{ref} %>"><%= $o->{ref} %></a></td><td><%= date_of $o->{placed}, 'date' %></td><td><span class="tag <%= {paid => 'good', refunded => 'dim'}->{$o->{status}} // 'bad' %>"><%= {paid => 'Paid', refunded => 'Refunded', waiting => 'Not paid'}->{$o->{status}} %></span></td><td class="num"><%= money $o->{total} %></td></tr>
+% }
+</table></div>
+% }
+</div></div></section>

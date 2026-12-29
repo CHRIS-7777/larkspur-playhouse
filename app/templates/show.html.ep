@@ -1,0 +1,32 @@
+% layout 'site', skin => $s;
+<section class="showhead"><div class="wrap">
+<img src="/media/posters/<%= $s->{slug} %>.svg" alt="Poster for <%= $s->{title} %>" width="600" height="840">
+<div><h1><%= $s->{title} %></h1><p><%= $s->{tagline} %></p><p class="by">By <%= $s->{author} %>. Directed by <%= $s->{director} %>.</p></div>
+</div></section>
+<section class="body"><div class="wrap">
+%= include '_notice'
+<div class="cols">
+<div>
+%= paragraphs $s->{synopsis}
+% my ($quote, $who) = split /\|/, $s->{press};
+<blockquote>“<%= $quote %>”<footer><%= $who %></footer></blockquote>
+<h2>Who's who</h2>
+<ul class="cast">
+% for my $row (split /\n/, $s->{cast_list}) { my ($part, $name) = split /\|/, $row;
+<li><span><%= $part %></span><b><%= $name %></b></li>
+% }
+</ul>
+<dl class="info"><dt>Running time</dt><dd><%= $s->{running} %></dd><dt>Guidance</dt><dd><%= $s->{guidance} %></dd><dt>Programme</dt><dd><a href="/shows/<%= $s->{slug} %>/programme">Read the free programme</a></dd></dl>
+</div>
+<div class="panel" id="dates"><h2>Dates</h2>
+% if (@$performances) {
+<ul class="dates-list">
+% for my $p (@$performances) {
+<li><a href="/performances/<%= $p->{id} %>"><span><b><%= date_of $p->{starts} %></b><small><%= $p->{space} %><% if ($p->{access}) { %>, <%= lc substr($p->{access}, 0, 1) eq 'b' ? $p->{access} : lcfirst $p->{access} %><% } %></small></span><span class="nowrap"><%= $p->{left} ? "$p->{left} left" : 'Sold out' %></span></a></li>
+% }
+</ul>
+% } else {
+<p>This run has finished. <a href="/whats-on">See what's on now</a>.</p>
+% }
+</div>
+</div></div></section>

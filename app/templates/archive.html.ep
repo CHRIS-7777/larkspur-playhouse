@@ -1,0 +1,7 @@
+% layout 'site';
+% content_for scripts => begin
+<script src="/assets/handlebars.min.js"></script>
+<script id="bill-card" type="text/x-handlebars-template"><a href="/media/playbills/{{file}}"><img src="/media/playbills/{{file}}" alt="" width="600" height="840" loading="lazy"><h3>{{title}}</h3><span class="quiet">{{year}}</span></a></script>
+% end
+<section class="head"><div class="wrap"><h1>Archive</h1><p>Playbills from ninety years on Candle Row, scanned by our volunteers.</p></div></section>
+<section class="body"><div class="wrap"><div class="bills" id="bills"><p class="quiet">Opening the drawers…</p></div></div></section>

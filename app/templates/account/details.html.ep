@@ -1,0 +1,9 @@
+% layout 'site';
+<section class="head"><div class="wrap"><h1>Your details</h1></div></section>
+<section class="body"><div class="wrap side"><%= include 'account/_side' %><div>
+%= include '_notice'
+<div class="cols" style="margin-top:1.2rem"><form class="panel" method="post" action="/account/details">
+%= include '_problem'
+<div class="field"><label for="name">Name</label><input id="name" name="name" value="<%= $form->{name} %>" required></div><div class="field"><label for="email">Email</label><input id="email" name="email" value="<%= $form->{email} %>" required><small>You sign in with this, and letters go here.</small></div><div class="field"><label for="phone">Phone</label><input id="phone" name="phone" value="<%= $form->{phone} %>"></div><div class="field"><label for="town">Town</label><input id="town" name="town" value="<%= $form->{town} %>"></div><button class="btn">Save details</button></form>
+<div class="panel" id="preferences"><h3 style="margin-bottom:1rem">What we send you</h3><label class="check"><input type="checkbox" name="reminders"<%= $form->{reminders} ? ' checked' : '' %>><span>A reminder the day before a show</span></label><label class="check"><input type="checkbox" name="news"<%= $form->{news} ? ' checked' : '' %>><span>New season news, four times a year</span></label><p class="quiet small" id="saved" role="status" style="margin:0"></p></div></div>
+</div></div></section>

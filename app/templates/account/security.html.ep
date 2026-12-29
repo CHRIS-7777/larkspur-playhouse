@@ -1,0 +1,12 @@
+% layout 'site';
+<section class="head"><div class="wrap"><h1>Password and sign-in</h1></div></section>
+<section class="body"><div class="wrap side"><%= include 'account/_side' %><div>
+%= include '_notice'
+<div class="cols" style="margin-top:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))"><form class="panel" method="post" action="/account/password"><h2 style="margin-bottom:1.2rem">Password</h2><div class="field"><label for="current">Current password</label><input id="current" name="current" type="password" autocomplete="current-password" required></div><div class="field"><label for="new">New password</label><input id="new" name="new" type="password" autocomplete="new-password" minlength="10" required><small>At least 10 characters.</small></div><button class="btn">Change password</button></form>
+<div class="panel"><h2 style="margin-bottom:1rem">Two-step sign-in</h2>
+% if (me()->{two_step}) {
+<p><span class="tag good">On</span></p><p>We ask for a code from your authenticator app each time you sign in.</p><button class="btn line" type="button" id="two-step-off">Turn off</button><p class="quiet small" id="two-step-note" role="status"></p>
+% } else {
+<p>Add a code from an authenticator app to your password. Type this key into the app, then enter the code it shows.</p><p class="key-code"><%= join ' ', unpack '(A4)*', $key %></p><form method="post" action="/account/two-step"><div class="field"><label for="code">Six-digit code</label><input id="code" name="code" inputmode="numeric" maxlength="7" autocomplete="off" required></div><button class="btn">Turn on</button></form>
+% }
+</div></div></div></div></section>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %><% if (title ne 'Larkspur Playhouse') { %> | Larkspur Playhouse<% } %></title>
+<meta name="description" content="Plays, musicals, dance and late shows in the heart of Wexcombe.">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+%= content_for 'head'
+</head>
+<body<% if (my $s = stash 'skin') { %> style="--show:<%= $s->{ink} %>;--tint:<%= $s->{tint} %>"<% } %><% if (stash 'door') { %> class="door"<% } %>>
+<a class="skip" href="#main">Skip to content</a>
+% my $n = tonight;
+% if ($n->{id}) {
+<div class="tonight"><div class="wrap"><a href="/performances/<%= $n->{id} %>"><span>Next up: <%= $n->{title} %></span><span><%= date_of $n->{starts} %></span><span><%= $n->{space} %></span></a></div></div>
+% }
+<header class="top"><div class="wrap">
+<a class="mark" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#8c83ea"><ellipse cx="20" cy="9" rx="6.5" ry="9"/><ellipse cx="20" cy="9" rx="6.5" ry="9" transform="rotate(72 20 20)"/><ellipse cx="20" cy="9" rx="6.5" ry="9" transform="rotate(144 20 20)"/><ellipse cx="20" cy="9" rx="6.5" ry="9" transform="rotate(216 20 20)"/><ellipse cx="20" cy="9" rx="6.5" ry="9" transform="rotate(288 20 20)"/></g><circle cx="20" cy="20" r="5" fill="#ffc93c"/></svg>Larkspur Playhouse</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main">
+% my $here = $self->req->url->path->to_string;
+% for my $l (['/whats-on', "What's on"], ['/visit', 'Visit us'], ['/friends', 'Friends'], ['/name-a-seat', 'Name a seat'], ['/archive', 'Archive']) {
+<a href="<%= $l->[0] %>"<% if (index($here, $l->[0]) == 0) { %> aria-current="page"<% } %>><%= $l->[1] %></a>
+% }
+% if (my $me = me) {
+<a href="/account"<% if ($here =~ m{^/account}) { %> aria-current="page"<% } %>>Account</a>
+% if ($me->{role} ne 'patron') {
+<a href="/stage-door"<% if ($here =~ m{^/stage-door}) { %> aria-current="page"<% } %>>Stage door</a>
+% }
+% } else {
+<a href="/sign-in">Sign in</a>
+% }
+<a class="basket" href="/basket">Basket<% if (basket_count) { %> (<%= basket_count %>)<% } %></a>
+</nav>
+</div></header>
+<main id="main">
+%= content
+</main>
+<footer class="foot"><div class="wrap">
+<div><h3>Larkspur Playhouse</h3><p>14 Candle Row, Wexcombe WX1 4LP<br>Box office 01632 960 100<br>Monday to Saturday, 10am to 7.30pm</p><p class="small">The Larkspur Playhouse Trust is a registered charity.</p></div>
+<div><h3>Plan</h3><a href="/whats-on">What's on</a><a href="/visit">Getting here</a><a href="/visit#access">Access</a><a href="/contact">Contact</a></div>
+<div><h3>Support</h3><a href="/friends">Friends</a><a href="/name-a-seat">Name a seat</a><a href="/archive">Archive</a></div>
+<div><h3>More</h3><a href="/account">Your account</a><a href="/stage-door">Stage door</a><a href="/status">Service status</a></div>
+</div></footer>
+<script src="/assets/jquery.min.js"></script>
+%= content_for 'scripts'
+<script src="/assets/site.js"></script>
+</body>
+</html>

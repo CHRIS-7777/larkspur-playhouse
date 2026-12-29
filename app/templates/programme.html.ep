@@ -1,0 +1,9 @@
+% layout 'site', skin => $s;
+<section class="showhead"><div class="wrap" style="grid-template-columns:1fr"><div><h1><%= $s->{title} %></h1><p>Free programme</p></div></div></section>
+<section class="body"><div class="wrap">
+% if (defined $missed) {
+<p class="quiet">We don't have this programme in “<%= $missed %>” yet, so here it is in English.</p>
+% }
+<div class="sheet"><%= $words %></div>
+<p class="quiet small" style="margin-top:1.2rem">Our programmes are translated by volunteers. We follow your browser's language when we have a match. <a href="/shows/<%= $s->{slug} %>">Back to the show</a></p>
+</div></section>

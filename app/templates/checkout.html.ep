@@ -1,0 +1,8 @@
+% layout 'site';
+<section class="head"><div class="wrap"><h1>Checkout</h1></div></section>
+<section class="body"><div class="wrap cols"><form class="panel" method="post" action="/checkout"><h2 style="margin-bottom:1.2rem">Who is coming?</h2><div class="field"><label for="name">Name for the booking</label><input id="name" name="name" value="<%= me()->{name} %>" maxlength="60" required><small>We use this on your tickets and the door list.</small></div><p>Your confirmation goes to <b><%= me()->{email} %></b>. <a href="/account/details">Change</a></p><button class="btn"><%= $sum->{total} ? 'Continue to payment' : 'Confirm booking' %></button></form>
+<div class="panel"><h2>Your seats</h2><table style="margin:1rem 0">
+% for my $l (@{$sum->{lines}}) {
+<tr><td><%= $l->{p}{title} %><br><span class="quiet small"><%= date_of $l->{p}{starts} %></span></td><td><%= $l->{seat} %></td><td class="num"><%= money $l->{price} %></td></tr>
+% }
+</table><%= include 'basket/_sum' %></div></div></section>

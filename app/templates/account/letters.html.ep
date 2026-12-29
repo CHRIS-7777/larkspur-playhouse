@@ -1,0 +1,10 @@
+% layout 'site';
+<section class="head"><div class="wrap"><h1>Letters</h1><p>A copy of everything we have sent to <%= me()->{email} %>.</p></div></section>
+<section class="body"><div class="wrap side"><%= include 'account/_side' %><div>
+% for my $l (@$list) {
+<details class="letter"><summary><span><%= $l->{subject} %></span><span><%= date_of $l->{sent}, 'date' %></span></summary><div><%= $l->{body} %></div></details>
+% }
+% if (!@$list) {
+<div class="panel empty"><h3>No letters</h3><p>We have not written to this address yet.</p></div>
+% }
+</div></div></section>

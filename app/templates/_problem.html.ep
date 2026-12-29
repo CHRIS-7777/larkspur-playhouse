@@ -1,0 +1,3 @@
+% if (my $p = stash 'problem') {
+<div class="notice bad" role="alert"><%= $p %></div>
+% }

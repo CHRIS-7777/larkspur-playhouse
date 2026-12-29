@@ -1,0 +1,11 @@
+% layout 'site', door => 1;
+<section class="head"><div class="wrap"><h1>House log</h1><p>Everything that happened in the building and on the website.</p></div></section>
+<section class="body"><div class="wrap side"><%= include 'door/_side' %><div class="panel scroll"><p>
+% for my $k (['', 'All'], ['house', 'House'], ['sign-in', 'Sign-ins'], ['sales', 'Sales'], ['post', 'Letters']) {
+<a href="/stage-door/log?kind=<%= $k->[0] %>" style="margin-right:1rem"<% if ($kind eq $k->[0]) { %> aria-current="true"<% } %>><%= $k->[1] %></a>
+% }
+</p><table><tr><th>Time</th><th>About</th><th>Entry</th></tr>
+% for my $l (@$list) {
+<tr><td class="nowrap"><%= $l->{at} %></td><td><span class="tag dim"><%= $l->{kind} %></span></td><td style="overflow-wrap:anywhere"><%= $l->{entry} %></td></tr>
+% }
+</table></div></div></section>

@@ -1,0 +1,7 @@
+% layout 'site', door => 1;
+<section class="head"><div class="wrap"><h1>Stage door</h1><p>Welcome back, <%= (split ' ', me()->{name})[0] %>.</p></div></section>
+<section class="body"><div class="wrap side"><%= include 'door/_side' %><div class="panel scroll"><h2>Coming up</h2><table style="margin-top:1rem"><tr><th>Performance</th><th>Stage</th><th>House</th><th class="num">Sold</th><th class="num">Taken</th><th></th></tr>
+% for my $p (@$list) {
+<tr><td><b><%= $p->{title} %></b><br><span class="quiet small"><%= date_of $p->{starts} %></span></td><td><%= $p->{space} %></td><td><div class="meter" style="margin-top:.5rem"><i style="width:<%= int(100 * $p->{sold} / $p->{seats}) %>%;background:<%= $p->{ink} %>"></i></div></td><td class="num"><%= $p->{sold} %> of <%= $p->{seats} %></td><td class="num"><%= money $p->{taken} %></td><td class="num"><a href="/stage-door/door-list?performance=<%= $p->{id} %>">Door list</a></td></tr>
+% }
+</table></div></div></section>

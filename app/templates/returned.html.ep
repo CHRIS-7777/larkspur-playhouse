@@ -1,0 +1,7 @@
+% layout 'site';
+% my %t = (declined => ['Your card was declined', 'Nothing has been taken. Check your details or try another card.'], cancelled => ['Payment cancelled', 'Nothing has been taken and your order is still open.'], unknown => ["We couldn't confirm that payment", 'The reply from the card desk did not look right. Please try again.'], taken => ['Those seats have just gone', 'Somebody else finished booking first. Nothing has been taken.']);
+<section class="body"><div class="wrap empty"><h1><%= $t{$state}[0] %></h1><p style="margin-top:1.2rem"><%= $t{$state}[1] %></p><div class="actions" style="justify-content:center">
+% if ($state ne 'taken') {
+<a class="btn" href="/card-desk/<%= $o->{ref} %>">Try again</a>
+% }
+<a class="btn line" href="/whats-on">See what's on</a></div></div></section>

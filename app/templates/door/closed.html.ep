@@ -1,0 +1,2 @@
+% layout 'site', title => 'Stage door';
+<section class="body"><div class="wrap empty"><h1>Company only</h1><p style="margin-top:1.2rem">This side of the building is for people who work here. Sign in with your Playhouse address to come through.</p><p><a class="btn" href="/">Back to the front of house</a></p></div></section>

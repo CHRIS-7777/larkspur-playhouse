@@ -1,0 +1,3 @@
+% if (my $n = notice) {
+<div class="notice<%= $n->[1] eq 'bad' ? ' bad' : '' %>" role="status"><%= $n->[0] %></div>
+% }

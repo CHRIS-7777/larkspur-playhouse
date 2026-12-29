@@ -1,0 +1,6 @@
+% my $here = $self->req->url->path->to_string; my $me = me;
+<nav class="tabs" aria-label="Stage door">
+% for my $l (['/stage-door', 'Coming up'], ['/stage-door/door-list', 'Door list'], ['/stage-door/cues', 'Cue sheets'], ['/stage-door/log', 'House log'], ['/stage-door/messages', 'Messages'], $me && $me->{role} eq 'manager' ? (['/stage-door/reports', 'Reports'], ['/stage-door/people', 'People']) : ()) {
+<a href="<%= $l->[0] %>"<% if ($here eq $l->[0]) { %> aria-current="page"<% } %>><%= $l->[1] %></a>
+% }
+</nav>

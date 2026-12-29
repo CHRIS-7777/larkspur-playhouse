@@ -1,0 +1,14 @@
+% layout 'site';
+<section class="head"><div class="wrap"><h1>Contact</h1><p>The box office answers messages within two working days.</p></div></section>
+<section class="body"><div class="wrap">
+%= include '_notice'
+<div class="cols" style="margin-top:1.2rem">
+<form class="panel" method="post" action="/contact">
+%= include '_problem'
+<div class="field"><label for="name">Your name</label><input id="name" name="name" value="<%= $form->{name} %>" autocomplete="name" required></div>
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" value="<%= $form->{email} %>" autocomplete="email" required></div>
+<div class="field"><label for="topic">What is it about?</label><select id="topic" name="topic"><option>Booking</option><option>Access</option><option>Group booking</option><option>Something else</option></select></div>
+<div class="field"><label for="body">Message</label><textarea id="body" name="body" required><%= $form->{body} %></textarea></div>
+<button class="btn">Send message</button></form>
+<div class="stack"><div><h3>Box office</h3><p>01632 960 100<br>boxoffice@larkspurplayhouse.example</p></div><div><h3>Artistic director and manager</h3><p>Beatrix Lorne<br>beatrix.lorne@larkspurplayhouse.example</p></div><div><h3>Technical and stage door</h3><p>Jonah Pike<br>jonah.pike@larkspurplayhouse.example</p></div><div><h3>Families and schools</h3><p>Saskia Dunmore<br>saskia.dunmore@larkspurplayhouse.example</p></div></div>
+</div></div></section>

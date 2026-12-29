@@ -1,0 +1,9 @@
+% layout 'site', door => 1;
+<section class="head"><div class="wrap"><h1>Messages</h1><p>Sent from the contact page.</p></div></section>
+<section class="body"><div class="wrap side"><%= include 'door/_side' %><div>
+% for my $m (@$list) {
+<details class="letter"><summary><span><%= $m->{topic} %>: <%= $m->{name} %></span><span><%= date_of $m->{at}, 'date' %></span></summary><div><%= $m->{body} %>
+
+<%= $m->{email} %></div></details>
+% }
+</div></div></section>

@@ -1,0 +1,15 @@
+% layout 'site', door => 1;
+<section class="head"><div class="wrap"><h1>Cue sheets</h1><p>Lighting and sound calls for the prompt desk.</p></div></section>
+<section class="body"><div class="wrap side"><%= include 'door/_side' %><div class="stack"><form class="panel inline" action="/stage-door/cues"><div class="grow"><label for="sheet">Sheet</label><select id="sheet" name="sheet">
+% for my $s (@$sheets) {
+<option<%= $s eq $name ? ' selected' : '' %>><%= $s %></option>
+% }
+</select></div><button class="btn">Open</button></form>
+% if ($problem) {
+<div class="notice bad" role="alert"><%= $problem %></div>
+% } elsif (!length $words) {
+<div class="panel empty"><h3>This sheet is empty</h3></div>
+% } else {
+<pre><%= $words %></pre>
+% }
+</div></div></section>

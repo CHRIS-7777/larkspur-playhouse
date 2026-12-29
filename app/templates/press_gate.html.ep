@@ -1,0 +1,4 @@
+% layout 'site';
+<section class="body"><div class="wrap"><div class="panel narrow"><h1 style="font-size:2.6rem">Press room</h1>
+%= include '_notice'
+<p style="margin-top:1rem">For accredited critics and editors. The passcode is in your invitation.</p><form method="post" action="/press-room"><div class="field"><label for="passcode">Passcode</label><input id="passcode" name="passcode" type="password" required></div><button class="btn">Open the press room</button></form></div></div></section>

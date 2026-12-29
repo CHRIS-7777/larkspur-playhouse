@@ -1,0 +1,7 @@
+% layout 'site';
+<section class="head"><div class="wrap"><h1>Press room</h1><p>Embargoed. Please do not share this page.</p></div></section>
+<section class="body"><div class="wrap cols"><div class="stack">
+<div><h2>Not yet announced</h2><p style="margin-top:1rem">Honor Blythe will lead the autumn production of <b>The Glass Bailiff</b>, with public booking opening in May. Embargo: do not publish before the season launch.</p></div>
+<div><h2>Your seats</h2><p style="margin-top:1rem">Critics book their own pair for any performance. Choose two seats, then enter the code <b>PRESSNIGHT</b> in the basket. There is nothing to pay.</p></div>
+<div class="scroll"><h2>Critics' list</h2><table style="margin-top:1rem"><tr><th>Name</th><th>For</th><th>Account</th><th>Direct line</th></tr><tr><td>Harriet Quill</td><td>The Wexcombe Courier</td><td>harriet.quill@mail.example</td><td>07700 900 377</td></tr><tr><td>Desmond Achterberg</td><td>Stage &amp; Circle</td><td>d.achterberg@mail.example</td><td>07700 900 518</td></tr><tr><td>Yasmin Corrigan</td><td>Late Edition</td><td>yasmin.corrigan@mail.example</td><td>07700 900 702</td></tr></table></div>
+</div><div class="panel"><h3>Pictures and interviews</h3><p>Ask Saskia Dunmore on 01632 960 121.</p></div></div></section>

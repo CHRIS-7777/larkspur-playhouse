@@ -1,0 +1,10 @@
+% layout 'site';
+<section class="head"><div class="wrap"><h1>Visit us</h1><p>14 Candle Row, Wexcombe. Doors open 45 minutes before every show.</p></div></section>
+<section class="body"><div class="wrap cols">
+<div class="stack">
+<div><h2>Getting here</h2><p style="margin-top:1rem">Wexcombe station is six minutes away on foot: turn left, follow the lamps and look for the yellow canopy. Buses 14 and 22 stop at Candle Row until 11.40pm.</p><p>There is no car park at the theatre. Tannery Street car park is five minutes away and costs £3 after 5pm.</p></div>
+<div id="access"><h2>Access</h2><p style="margin-top:1rem">Both stages have step-free entry from Candle Row, wheelchair spaces and an infrared hearing system. Assistance dogs are welcome, and we have water bowls.</p><p>Look for captioned, audio described, BSL interpreted and relaxed performances in the listing. A companion ticket is free: call us on 01632 960 100.</p></div>
+<div><h2>On the night</h2><p style="margin-top:1rem">Latecomers are let in at a suitable break. You can take drinks into both stages. Please turn phones off, not just down.</p></div>
+</div>
+<div class="panel"><h3>Seating plan</h3><img src="/media/house/house-plan.svg" alt="Plan of the Main House with rows A to L" style="margin:1rem 0" width="640" height="520"><p class="small"><a href="/media/house/house-plan.svg">Open the plan</a></p><h3>Opening hours</h3><dl class="info small" style="margin-top:.7rem"><dt>Box office</dt><dd>Monday to Saturday, 10am to 7.30pm</dd><dt>Bar</dt><dd>Show days, from 5pm</dd></dl></div>
+</div></section>

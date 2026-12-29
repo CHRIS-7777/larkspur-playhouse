@@ -1,0 +1,6 @@
+% my $here = $self->req->url->path->to_string;
+<nav class="tabs" aria-label="Account">
+% for my $l (['/account', 'Tickets'], ['/account/letters', 'Letters'], ['/account/calendar', 'Calendar'], ['/account/details', 'Your details'], ['/account/security', 'Password and sign-in']) {
+<a href="<%= $l->[0] %>"<% if ($here eq $l->[0]) { %> aria-current="page"<% } %>><%= $l->[1] %></a>
+% }
+<form method="post" action="/sign-out" style="padding:.6rem .9rem"><button class="link">Sign out</button></form></nav>

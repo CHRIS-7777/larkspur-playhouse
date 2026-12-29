@@ -1,0 +1,15 @@
+% layout 'site', door => 1;
+<section class="head"><div class="wrap"><h1>Door list</h1><p><%= $p->{title} %>, <%= date_of $p->{starts} %></p></div></section>
+<section class="body"><div class="wrap side"><%= include 'door/_side' %><div class="stack"><form class="panel inline" action="/stage-door/door-list"><div class="grow"><label for="performance">Performance</label><select id="performance" name="performance">
+% for my $x (@$coming) {
+<option value="<%= $x->{id} %>"<%= $x->{id} == $p->{id} ? ' selected' : '' %>><%= $x->{title} %>, <%= date_of $x->{starts} %></option>
+% }
+</select></div><button class="btn">Show</button></form>
+<div class="panel scroll"><table><tr><th>Name</th><th>Seats</th><th>Order</th><th class="num">People</th></tr>
+% for my $r (@$list) {
+<tr><td><%= $r->{holder} %></td><td><%= $r->{seats} %></td><td><%= $r->{order_ref} %></td><td class="num"><%= $r->{n} %></td></tr>
+% }
+% if (!@$list) {
+<tr><td colspan="4">Nobody has booked yet.</td></tr>
+% }
+</table></div></div></div></section>

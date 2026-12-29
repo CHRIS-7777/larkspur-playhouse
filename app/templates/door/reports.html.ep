@@ -1,0 +1,11 @@
+% layout 'site', door => 1;
+<section class="head"><div class="wrap"><h1>Reports</h1><p>For the manager and the board.</p></div></section>
+<section class="body"><div class="wrap side"><%= include 'door/_side' %><div class="stack"><div class="panel scroll"><h2>Advance sales</h2><table style="margin-top:1rem"><tr><th>Show</th><th class="num">Seats</th><th class="num">Taken</th></tr>
+% for my $s (@$sales) {
+<tr><td><%= $s->{title} %></td><td class="num"><%= $s->{seats} %></td><td class="num"><%= money $s->{taken} %></td></tr>
+% }
+</table></div><div class="panel scroll"><h2>Ten best customers</h2><table style="margin-top:1rem"><tr><th>Name</th><th>Email</th><th>Phone</th><th class="num">Seats</th><th class="num">Spent</th></tr>
+% for my $s (@$top) {
+<tr><td><%= $s->{name} %></td><td><%= $s->{email} %></td><td class="nowrap"><%= $s->{phone} %></td><td class="num"><%= $s->{seats} %></td><td class="num"><%= money $s->{spent} %></td></tr>
+% }
+</table></div><div class="panel"><h2>Night banking</h2><p style="margin-top:1rem">Cash goes in the scene dock safe after the last show. This month's combination is <b>36-07-81</b>. Refunds over £100 need the manager's till code.</p></div></div></div></section>

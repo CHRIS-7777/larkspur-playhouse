@@ -1,0 +1,7 @@
+% layout 'site', door => 1;
+<section class="head"><div class="wrap"><h1>People</h1><p><%= scalar @$list %> accounts.</p></div></section>
+<section class="body"><div class="wrap side"><%= include 'door/_side' %><div class="panel scroll"><table><tr><th>Name</th><th>Email</th><th>Access</th><th>Phone</th><th>Two-step</th><th>Joined</th></tr>
+% for my $p (@$list) {
+<tr><td><%= $p->{name} %></td><td><%= $p->{email} %></td><td><span class="tag<%= $p->{role} eq 'patron' ? ' dim' : '' %>"><%= $p->{role} %></span></td><td class="nowrap"><%= $p->{phone} %></td><td><%= $p->{two_step} ? 'On' : 'Off' %></td><td class="nowrap"><%= $p->{joined} %></td></tr>
+% }
+</table></div></div></section>
